@@ -20,6 +20,8 @@ Output:
   benchmarks/results/per_patient_master.tsv
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, math, statistics
 from pathlib import Path
 from collections import Counter
@@ -316,14 +318,14 @@ def load_corevitas():
     dropped (ambiguous). Returns (trans_data, None, y_label, common).
     """
     import pandas as pd
-    METAB_VST = Path("/home/jgardner/gitlab-old/c17edaae86e4016a583e098582f6dbf3eccade8ef83747df9ba617ded9d31309/data/corevitas_gse129705_amdbnorm_combined.exp_data.txt")
+    METAB_VST = Path(os.environ.get('GIZMO_EXTERNAL_DATA', str(Path.home() / 'gitlab-old')) + "/c17edaae86e4016a583e098582f6dbf3eccade8ef83747df9ba617ded9d31309/data/corevitas_gse129705_amdbnorm_combined.exp_data.txt")
     df = pd.read_csv(METAB_VST, sep=r"\s+", engine="python")
     df.index = [str(s).strip('"') for s in df.index]
     df.columns = [str(c).strip('"') for c in df.columns]
     hsa_mask = df.index.str.startswith("HSA.")
     df_hsa = df[hsa_mask]
 
-    metadata_path = Path("/home/jgardner/ra_cohorts/data/corevitas/corevitas_metadata.csv")
+    metadata_path = Path(str(Path.home()) + "/ra_cohorts/data/corevitas/corevitas_metadata.csv")
     md = pd.read_csv(metadata_path)
     md = md[md["visit"] == 0.0]  # explicit V0-only filter (safety belt)
     md["subject_visit_key"] = md["subject_visit"].astype(str)
@@ -436,9 +438,9 @@ def load_tcga_idh_glioma():
     Second IDH glioma cohort for cross-cohort within-disease replication
     (paired with GSE190504 Trautwein 2022 n=88).
 
-    Expression: /home/jgardner/gitlab-old/.../TCGA_GBM_and_LGG_PREPROCESSED_RNASEQ_EXPRESSION.tsv
+    Expression: ~/gitlab-old/.../TCGA_GBM_and_LGG_PREPROCESSED_RNASEQ_EXPRESSION.tsv
         672 samples × 15000 genes (gene symbols as columns, log2 expression).
-    IDH labels: /home/jgardner/.cache/tcga_idh/lgggbm_tcga_pub_idh_status.tsv
+    IDH labels: ~/.cache/tcga_idh/lgggbm_tcga_pub_idh_status.tsv
         461 patients from Ceccarelli 2016 (lgggbm_tcga_pub via cBioPortal).
         Built from IDH1/IDH2 somatic mutations.
     Sample-ID format: TCGA.02.0047 (dots) in expression vs TCGA-02-0047
@@ -446,7 +448,7 @@ def load_tcga_idh_glioma():
     """
     import pandas as pd
     expr_path = Path(
-        "/home/jgardner/gitlab-old/d2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/"
+        os.environ.get('GIZMO_EXTERNAL_DATA', str(Path.home() / 'gitlab-old')) + "/d2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/"
         "TCGA_BRAIN_EXPRESSION/TCGA_GBM_and_LGG_PREPROCESSED_RNASEQ_EXPRESSION.tsv")
     idh_path = Path.home() / ".cache" / "tcga_idh" / "lgggbm_tcga_pub_idh_status.tsv"
     if not (expr_path.exists() and idh_path.exists()):
@@ -594,7 +596,7 @@ def load_kmplot_brca():
     Returns (trans_data, None, y_label, common) — single-omic, edge_informed only.
     """
     import pandas as pd
-    KMPLOT = Path("/home/jgardner/gitlab-old/d2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/KMPLOT_BRCA_EXPRESSION")
+    KMPLOT = Path(os.environ.get('GIZMO_EXTERNAL_DATA', str(Path.home() / 'gitlab-old')) + "/d2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/KMPLOT_BRCA_EXPRESSION")
     xp = pd.read_csv(KMPLOT / "KMPLOT_BRCA_XP_NORMALIZED_CLEANED.tsv", sep="\t")
     xp = xp.rename(columns={xp.columns[0]: "sample_id"})
     xp["sample_id"] = xp["sample_id"].astype(str)
@@ -727,7 +729,7 @@ def load_hmp2_ibd_cd():
     (None, metab_data, y_label, common) — single-omic node_informed.
     """
     import pandas as pd
-    HMP2 = Path("/home/jgardner/GeMMA/data/hmp2")
+    HMP2 = Path(str(Path.home()) + "/GeMMA/data/hmp2")
     metab = pd.read_csv(HMP2 / "hmp2_metabolomics_csm.csv")
     # First col is metabolite ID; remaining cols are sample IDs
     metab.columns = [str(c).strip() for c in metab.columns]

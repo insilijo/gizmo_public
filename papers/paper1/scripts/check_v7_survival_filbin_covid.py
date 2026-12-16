@@ -11,6 +11,8 @@ prognostic signal. Test instead on a modulator-driven non-cancer cohort:
 Compare F-z-scored vs F-v5-canonical vs PCA-substrate-matched.
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, json, time
 from pathlib import Path
 import numpy as np
@@ -22,7 +24,7 @@ from sklearn.model_selection import KFold
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import roc_auc_score
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 ZS_DIR = RESULTS / 'zscored'
 SNAPSHOT = RESULTS / '_pre_zscore_snapshot_20260607'

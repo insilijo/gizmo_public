@@ -40,6 +40,16 @@ PYTHONPATH=. python3 papers/paper1/scripts/check_v7_basin_conservation.py
 # ... full mapping in scripts/README.md
 ```
 
+Scripts find the repo root from their own location, so they run from any checkout. Data that is not in the repo comes from:
+
+| Variable | Default | Holds |
+|---|---|---|
+| `GIZMO_ROOT` | the checkout | the repo, if you run a copied script from elsewhere |
+| `GIZMO_EXTERNAL_DATA` | `~/gitlab-old` | KMPLOT and TCGA expression and survival tables |
+| (none) | `~/.cache/filbin_mgh_covid/` | Filbin clinical metadata and Olink `.xlsx` files |
+
+Install with `pip install -r requirements.txt` (use `requirements-full.txt` to rebuild the substrate or run the app).
+
 Most scripts read from the deposited F matrices on Zenodo (DOI TBD on acceptance) plus the substrate at `../../substrate/graph.json`. Result deposits in `results/` are pre-computed; the scripts regenerate them.
 
 Estimated total compute for full reproduction: 5–6 hours (dominated by `check_v7_interpretability_eval.py`, `check_v7_pathway_matched_null.py`, and the WGCNA v14c symlink).

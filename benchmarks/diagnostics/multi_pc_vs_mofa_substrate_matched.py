@@ -6,6 +6,8 @@ Loads from unsupervised/mofa_weights_substrate_matched/.
 """
 from __future__ import annotations
 
+import os
+from pathlib import Path
 import json
 import sys
 from pathlib import Path
@@ -16,7 +18,7 @@ from scipy.stats import mannwhitneyu, spearmanr
 from sklearn.decomposition import PCA
 from sklearn.metrics import roc_auc_score
 
-REPO = Path("/home/jgardner/GIZMO")
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[2])))
 RESULTS = REPO / "benchmarks/results"
 UR = RESULTS / "unsupervised"
 MOFA_DIR = UR / "mofa_weights_substrate_matched"
@@ -132,7 +134,7 @@ def main():
         load_hmp2_metadata, load_tcga_luad_metadata, load_su_covid_metadata,
         load_gse_series_metadata,
     )
-    REPO_LOCAL = Path("/home/jgardner/GIZMO")
+    REPO_LOCAL = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[2])))
 
     # Cohorts where substrate-matched MOFA+ ran. Original 6 + 5 new ones
     # added via the streaming runner (CPTAC trio via subsample MOFA+_sm;

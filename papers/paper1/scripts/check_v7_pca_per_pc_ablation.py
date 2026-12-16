@@ -12,6 +12,8 @@ unsupervised projection ordering. If no, α-PC3 carries something the
 substrate-projection uniquely surfaces.
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, json, time
 from pathlib import Path
 import numpy as np
@@ -23,7 +25,7 @@ from sklearn.model_selection import KFold
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import roc_auc_score
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 ZS_DIR = RESULTS / 'zscored'
 sys.path.insert(0, str(REPO))
@@ -95,10 +97,10 @@ def per_pc_ablation(cohort_name, X_input, y_or_time_event, kind='auc'):
 
 
 def load_kmplot():
-    KMPLOT_XP = Path('/home/jgardner/gitlab-old/'
+    KMPLOT_XP = Path(os.environ.get('GIZMO_EXTERNAL_DATA', str(Path.home() / 'gitlab-old')) + '/'
                       'd2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/'
                       'KMPLOT_BRCA_EXPRESSION/KMPLOT_BRCA_XP_NORMALIZED_CLEANED.tsv')
-    KMPLOT_SURV = Path('/home/jgardner/gitlab-old/'
+    KMPLOT_SURV = Path(os.environ.get('GIZMO_EXTERNAL_DATA', str(Path.home() / 'gitlab-old')) + '/'
                         'd2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/'
                         'KMPLOT_BRCA_EXPRESSION/DATA/KMPLOT_BRCA_SURVIVAL.txt')
     xp = pd.read_csv(KMPLOT_XP, sep='\t')
@@ -156,7 +158,7 @@ def load_tcga_luad():
 
 def load_tcga_idh():
     CLIN = Path.home() / '.cache' / 'tcga_idh' / 'lgggbm_tcga_pub_clinical.tsv'
-    EXPR = Path('/home/jgardner/gitlab-old/'
+    EXPR = Path(os.environ.get('GIZMO_EXTERNAL_DATA', str(Path.home() / 'gitlab-old')) + '/'
                  'd2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/'
                  'TCGA_BRAIN_EXPRESSION/TCGA_GBM_and_LGG_PREPROCESSED_RNASEQ_EXPRESSION.tsv')
     clin = pd.read_csv(CLIN, sep='\t')
@@ -183,7 +185,7 @@ def load_tcga_idh():
 
 
 def load_filbin():
-    wb = openpyxl.load_workbook('/home/jgardner/.cache/filbin_mgh_covid/Olink_Proteomics.xlsx',
+    wb = openpyxl.load_workbook(str(Path.home()) + '/.cache/filbin_mgh_covid/Olink_Proteomics.xlsx',
                                   read_only=True)
     ws = wb['Olink Proteomics']
     rows = list(ws.iter_rows(values_only=True))
@@ -191,7 +193,7 @@ def load_filbin():
     d0 = df[df['Day'] == 0].copy()
     d0['patient_id'] = d0['Public ID'].astype(str).str.replace('_D0', '')
     prot_cols = [c for c in d0.columns if str(c).startswith('OID')]
-    wb2 = openpyxl.load_workbook('/home/jgardner/.cache/filbin_mgh_covid/Clinical_Metadata.xlsx',
+    wb2 = openpyxl.load_workbook(str(Path.home()) + '/.cache/filbin_mgh_covid/Clinical_Metadata.xlsx',
                                    read_only=True)
     ws2 = wb2['Subject-level metadata']
     crows = list(ws2.iter_rows(values_only=True))

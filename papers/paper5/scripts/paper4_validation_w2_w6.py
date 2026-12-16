@@ -10,6 +10,8 @@ W6: Anti-IL6 (GSE93272 tocilizumab) axis projected onto Filbin COVID Δα.
     detect axis alignment if it correctly predicts this cross-indication.
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, gc
 from pathlib import Path
 
@@ -17,7 +19,7 @@ import numpy as np
 import pandas as pd
 from sklearn.decomposition import PCA
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 CACHE = RESULTS / 'cohort_alpha_cache'
 SCAN = RESULTS / 'cross_indication_scan'

@@ -6,6 +6,8 @@ Tests a different question than the original GSE89403 cure outcome: does TNF
 axis engagement at LTBI baseline predict who progresses to active TB?
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, gzip, json, gc
 from pathlib import Path
 from collections import Counter
@@ -14,7 +16,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import mannwhitneyu, ttest_1samp
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'benchmarks'))

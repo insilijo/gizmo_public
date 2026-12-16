@@ -10,6 +10,8 @@ Outputs:
 """
 from __future__ import annotations
 
+import os
+from pathlib import Path
 import sys
 from pathlib import Path
 
@@ -17,7 +19,7 @@ import numpy as np
 import pandas as pd
 from sklearn.decomposition import PCA
 
-REPO = Path("/home/jgardner/GIZMO")
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[2])))
 RESULTS = REPO / "benchmarks/results"
 UR = RESULTS / "unsupervised"
 sys.path.insert(0, str(REPO))

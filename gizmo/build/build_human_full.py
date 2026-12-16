@@ -28,6 +28,8 @@ CLI::
     python -m gizmo.build.build_human_full --output data/processed
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, time, argparse, logging, hashlib, json, os
 from pathlib import Path
 from datetime import datetime, timezone
@@ -160,7 +162,7 @@ def build_human_full(
     pubchem_syn_parquet = (cache_dir / "pubchem" / "pubchem_cid_synonym.parquet")
     if not pubchem_syn_parquet.exists():
         # Fall back to SQuID-INC's cached parquet if available
-        squid_inc_parquet = Path("/home/jgardner/SQuID-INC/data/processed/parquet/raw_pubchem/pubchem_cid_synonym.parquet")
+        squid_inc_parquet = Path(str(Path.home()) + "/SQuID-INC/data/processed/parquet/raw_pubchem/pubchem_cid_synonym.parquet")
         if squid_inc_parquet.exists():
             pubchem_syn_parquet = squid_inc_parquet
     if pubchem_syn_parquet.exists():

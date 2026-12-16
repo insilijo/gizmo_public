@@ -1,4 +1,6 @@
 """Generate v7 manuscript figures from deposited results."""
+import os
+from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
@@ -8,7 +10,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 ZS = REPO / 'benchmarks/results/unsupervised/zscored'
 FIG_DIR = REPO / 'figures_v7'
 FIG_DIR.mkdir(exist_ok=True)
@@ -187,7 +189,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 ZS = REPO / 'benchmarks/results/unsupervised/zscored'
 FIG_DIR = REPO / 'figures_v7'
 
@@ -299,7 +301,7 @@ print(f'  Wrote {FIG_DIR}/figure7_preprocessing_scope.png')
 print('\nDone — figures_v7 now has 6 generated figures (figure1 schematic still TBD).')
 """Network sub-graph visualizations + patient embeddings for v7."""
 import sys
-sys.path.insert(0, '/home/jgardner/GIZMO')
+sys.path.insert(0, (os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 from gizmo.export.json_export import read_json
 from gizmo.inference.projection import build_biochem_subgraph
 import json
@@ -313,7 +315,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 SNAPSHOT = REPO / 'benchmarks/results/unsupervised/_pre_zscore_snapshot_20260607'
 ZS = REPO / 'benchmarks/results/unsupervised/zscored'
 FIG_DIR = REPO / 'figures_v7'
@@ -537,7 +539,7 @@ print(f'  Wrote {FIG_DIR}/figure1_pipeline_schematic.png')
 print('\nDone — figures_v7 now has 9 figures (heatmaps, bar charts, line plots, networks, schematic).')
 """Cross-cohort chord diagrams + patient F-space embeddings for v7."""
 import sys
-sys.path.insert(0, '/home/jgardner/GIZMO')
+sys.path.insert(0, (os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 import json
 import numpy as np
 import pandas as pd
@@ -552,7 +554,7 @@ from matplotlib.path import Path as MPLPath
 from matplotlib.patches import PathPatch
 import matplotlib.cm as cm
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 SNAPSHOT = REPO / 'benchmarks/results/unsupervised/_pre_zscore_snapshot_20260607'
 ZS = REPO / 'benchmarks/results/unsupervised/zscored'
 FIG_DIR = REPO / 'figures_v7'

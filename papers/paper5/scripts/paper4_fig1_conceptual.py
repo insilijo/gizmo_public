@@ -11,6 +11,8 @@ Pure matplotlib schematic; no real data. Saves to:
   benchmarks/results/figures/paper4/fig1_conceptual_schematic.png
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 from pathlib import Path
 import numpy as np
 import matplotlib
@@ -19,7 +21,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 FIGDIR = REPO / 'benchmarks/results/figures/paper4'
 FIGDIR.mkdir(parents=True, exist_ok=True)
 

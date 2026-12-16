@@ -6,7 +6,7 @@ status: "Phase 6 — figure deliverables for v7 manuscript (11 figures)"
 
 # v7 Figure index
 
-All figure source code at `/tmp/v7_figures.py`, `/tmp/v7_more_figures.py`, `/tmp/v7_network_figures.py`, `/tmp/v7_chord_figures.py`; assets at `/home/jgardner/GIZMO/figures_v7/`.
+All figure source code at `/tmp/v7_figures.py`, `/tmp/v7_more_figures.py`, `/tmp/v7_network_figures.py`, `/tmp/v7_chord_figures.py`; assets at `papers/paper1/figures/`.
 
 | # | File | Type | Cited in | Source data |
 |---|---|---|---|---|

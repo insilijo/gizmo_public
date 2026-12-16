@@ -1,0 +1,15 @@
+# Everything under gizmo/ imports, beyond requirements.txt.
+# Only needed to rebuild the substrate, run the curation tools or the app;
+# Paper 1's analysis scripts need requirements.txt alone.
+-r requirements.txt
+requests>=2.31,<3.0
+urllib3>=2.0,<3.0
+obonet>=1.0,<2.0
+pydantic>=2.0,<3.0
+rich>=13.0
+pyarrow>=14.0
+mbpls>=1.0
+dash>=2.14,<3.0
+dash-cytoscape>=1.0,<2.0
+ipywidgets>=8.0,<9.0
+ipython>=8.0

@@ -1,15 +1,17 @@
 """Test β vs severity-like continuous outcomes across multiple cohorts."""
+import os
+from pathlib import Path
 import sys, json, openpyxl
 import numpy as np
 import pandas as pd
 from pathlib import Path
 from scipy.stats import spearmanr
-sys.path.insert(0,'/home/jgardner/GIZMO')
+sys.path.insert(0,(os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 from gizmo.export.json_export import read_json
 from gizmo.inference.projection import build_biochem_subgraph
 from sklearn.decomposition import PCA
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 SNAPSHOT = REPO / 'benchmarks/results/unsupervised/_pre_zscore_snapshot_20260607'
 
 mg = read_json(REPO / 'data/processed/human_full/graph.json')
@@ -41,7 +43,7 @@ def load_F_pids(cohort, lower=False):
 print('=== Filbin_COVID: β vs Acuity max ===')
 F, pids = load_F_pids('Filbin_COVID')
 beta = compute_beta(F)
-wb = openpyxl.load_workbook('/home/jgardner/.cache/filbin_mgh_covid/Clinical_Metadata.xlsx', read_only=True)
+wb = openpyxl.load_workbook(str(Path.home()) + '/.cache/filbin_mgh_covid/Clinical_Metadata.xlsx', read_only=True)
 rows = list(wb['Subject-level metadata'].iter_rows(values_only=True))
 clin = pd.DataFrame(rows[1:], columns=rows[0])
 clin['patient_id'] = clin['Public ID'].astype(str)
@@ -64,7 +66,7 @@ print('  [Acuity: 1=died, 5=discharged, so negative ρ = high β tracks sicker]'
 print('\n=== Su_COVID: β vs WHO Ordinal Scale ===')
 F, pids = load_F_pids('Su_COVID')
 beta = compute_beta(F)
-wb = openpyxl.load_workbook('/home/jgardner/GIZMO/benchmarks/Table S1. Human subject details, plasma proteomic and metabolomic datasets and analysis, and CITE-seq antibodies. Related to Figures 1 and S1.xlsx', read_only=True)
+wb = openpyxl.load_workbook((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])) + '/benchmarks/Table S1. Human subject details, plasma proteomic and metabolomic datasets and analysis, and CITE-seq antibodies. Related to Figures 1 and S1.xlsx', read_only=True)
 ws = wb['S1.1 Patient Clinical Data']
 rows = list(ws.iter_rows(values_only=True))
 clin = pd.DataFrame(rows[1:], columns=rows[0])
@@ -148,7 +150,7 @@ print('  [grade higher = more aggressive]')
 print('\n=== KMPLOT_BRCA: β vs grade + ER status ===')
 F, pids = load_F_pids('KMPLOT_BRCA')
 beta = compute_beta(F)
-KS = Path('/home/jgardner/gitlab-old/d2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/KMPLOT_BRCA_EXPRESSION/DATA/KMPLOT_BRCA_SURVIVAL.txt')
+KS = Path(os.environ.get('GIZMO_EXTERNAL_DATA', str(Path.home() / 'gitlab-old')) + '/d2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/KMPLOT_BRCA_EXPRESSION/DATA/KMPLOT_BRCA_SURVIVAL.txt')
 s = pd.read_csv(KS, sep='\t')
 s['AffyID'] = s['AffyID'].astype(str)
 s = s.set_index('AffyID')

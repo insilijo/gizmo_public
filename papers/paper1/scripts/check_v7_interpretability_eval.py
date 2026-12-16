@@ -21,6 +21,8 @@ Hypotheses if results are strong:
 Reports per cohort × PC: AUROC, observed truth gene ranks, p_empirical.
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, json, time
 from pathlib import Path
 from collections import defaultdict
@@ -28,7 +30,7 @@ import numpy as np
 import networkx as nx
 from sklearn.metrics import roc_auc_score
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 ZS_DIR = RESULTS / 'zscored'
 CURATION = REPO / 'data/curation/v7_cohort_key_genes.tsv'

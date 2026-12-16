@@ -9,13 +9,15 @@ Then identify conserved biochemical neighborhoods by computing pairwise basin-ge
 Jaccard overlap across cohorts.
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, json, time
 from pathlib import Path
 import numpy as np
 import networkx as nx
 from sklearn.decomposition import PCA
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 SNAPSHOT = REPO / 'benchmarks/results/unsupervised/_pre_zscore_snapshot_20260607'
 ZS_DIR = REPO / 'benchmarks/results/unsupervised/zscored'
 sys.path.insert(0, str(REPO))

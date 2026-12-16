@@ -10,6 +10,8 @@ Pick the best axis per method per (cohort, metadata). Compare pass rates at:
 """
 from __future__ import annotations
 
+import os
+from pathlib import Path
 import json
 import sys
 from pathlib import Path
@@ -20,7 +22,7 @@ from scipy.stats import mannwhitneyu, spearmanr
 from sklearn.decomposition import PCA
 from sklearn.metrics import roc_auc_score
 
-REPO = Path("/home/jgardner/GIZMO")
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[2])))
 RESULTS = REPO / "benchmarks/results"
 UR = RESULTS / "unsupervised"
 sys.path.insert(0, str(REPO))
@@ -155,7 +157,7 @@ def main():
     )
     # Importing axis_metadata_extended overwrites the module-level REPO with
     # its own Path object. Re-anchor for our own use below.
-    REPO_LOCAL = Path("/home/jgardner/GIZMO")
+    REPO_LOCAL = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[2])))
 
     REPO_PATH = REPO_LOCAL
     loader_map = {

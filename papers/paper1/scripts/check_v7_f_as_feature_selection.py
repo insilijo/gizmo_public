@@ -16,6 +16,8 @@ If "PCA on F-selected genes" stays close to "PCA on all genes," then F's
 contribution is the smoothing-transformed signal (not just selection).
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, json, time
 from pathlib import Path
 import numpy as np
@@ -27,7 +29,7 @@ from sklearn.model_selection import KFold
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import roc_auc_score
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 ZS_DIR = RESULTS / 'zscored'
 SNAPSHOT = RESULTS / '_pre_zscore_snapshot_20260607'
@@ -207,10 +209,10 @@ def top_loaded_genes_for_pc(alpha_components, node_ids, node_sym, pc_idx,
 
 
 def load_kmplot_expr_surv():
-    KMPLOT_XP = Path('/home/jgardner/gitlab-old/'
+    KMPLOT_XP = Path(os.environ.get('GIZMO_EXTERNAL_DATA', str(Path.home() / 'gitlab-old')) + '/'
                       'd2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/'
                       'KMPLOT_BRCA_EXPRESSION/KMPLOT_BRCA_XP_NORMALIZED_CLEANED.tsv')
-    KMPLOT_SURV = Path('/home/jgardner/gitlab-old/'
+    KMPLOT_SURV = Path(os.environ.get('GIZMO_EXTERNAL_DATA', str(Path.home() / 'gitlab-old')) + '/'
                         'd2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/'
                         'KMPLOT_BRCA_EXPRESSION/DATA/KMPLOT_BRCA_SURVIVAL.txt')
     xp = pd.read_csv(KMPLOT_XP, sep='\t')
@@ -229,7 +231,7 @@ def load_kmplot_expr_surv():
 
 def load_tcga_idh_expr_surv():
     CLIN = Path.home() / '.cache' / 'tcga_idh' / 'lgggbm_tcga_pub_clinical.tsv'
-    EXPR = Path('/home/jgardner/gitlab-old/'
+    EXPR = Path(os.environ.get('GIZMO_EXTERNAL_DATA', str(Path.home() / 'gitlab-old')) + '/'
                  'd2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/'
                  'TCGA_BRAIN_EXPRESSION/TCGA_GBM_and_LGG_PREPROCESSED_RNASEQ_EXPRESSION.tsv')
     clin = pd.read_csv(CLIN, sep='\t')

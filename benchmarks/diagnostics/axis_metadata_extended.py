@@ -6,6 +6,8 @@ Mines raw clinical files for cohorts where richer metadata is available.
 """
 from __future__ import annotations
 
+import os
+from pathlib import Path
 import gzip
 import json
 import re
@@ -20,7 +22,7 @@ import pandas as pd
 from scipy.stats import spearmanr
 from sklearn.metrics import roc_auc_score
 
-REPO = Path("/home/jgardner/GIZMO")
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[2])))
 RESULTS = REPO / "benchmarks/results"
 FIG_DIR = RESULTS / "figures"
 sys.path.insert(0, str(REPO))

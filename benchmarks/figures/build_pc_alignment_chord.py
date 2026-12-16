@@ -20,6 +20,8 @@ Output: fig_pc_alignment_chord.png
 """
 from __future__ import annotations
 
+import os
+from pathlib import Path
 import sys
 from pathlib import Path
 
@@ -32,7 +34,7 @@ from matplotlib.patches import Arc, FancyArrowPatch, PathPatch
 from matplotlib.path import Path as MPath
 from sklearn.decomposition import PCA
 
-REPO = Path("/home/jgardner/GIZMO")
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[2])))
 RESULTS = REPO / "benchmarks/results"
 UR = RESULTS / "unsupervised"
 FIG = RESULTS / "figures"

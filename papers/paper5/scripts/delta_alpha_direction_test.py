@@ -16,13 +16,15 @@ since both vectors live in R^86826 regardless of which cohort they came from.
 Cohorts: Wang RA, Filbin D0D3, TB DX→Wk24.
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, json
 from pathlib import Path
 
 import numpy as np
 from sklearn.decomposition import PCA
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'benchmarks'))

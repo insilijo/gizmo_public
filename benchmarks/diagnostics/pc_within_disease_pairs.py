@@ -11,6 +11,8 @@ PC1..PC5 of c2 (38,148-D unit vectors), and the across-cohort distribution basel
 """
 from __future__ import annotations
 
+import os
+from pathlib import Path
 import sys
 from pathlib import Path
 
@@ -21,7 +23,7 @@ import numpy as np
 import pandas as pd
 from sklearn.decomposition import PCA
 
-REPO = Path("/home/jgardner/GIZMO")
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[2])))
 RESULTS = REPO / "benchmarks/results"
 UR = RESULTS / "unsupervised"
 FIG_DIR = RESULTS / "figures"

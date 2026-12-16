@@ -1,7 +1,7 @@
 """GIZMO multi-resolution fingerprint package.
 
 Public API consumed by `discomarker.methods.gizmo_fingerprint` (see
-`/home/jgardner/discomarker/docs/INTEGRATION_DESIGN.md`).
+`~/discomarker/docs/INTEGRATION_DESIGN.md`).
 
 Two responsibilities:
 

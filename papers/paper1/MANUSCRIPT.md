@@ -96,11 +96,11 @@ We project 12 cohorts spanning autoimmune (RA — CorEvitas, Gao, GSE89408; IBD 
 
 **Figure 1** schematizes substrate construction + per-patient MAP projection + β/α decomposition + signed-basin extraction. **Figure 11** shows all 2,732 patients from 11 deposited cohorts projected into shared F-space coordinates — disease separation visible in just 2 dimensions.
 
-![Figure 1. GIZMO pipeline schematic.](figures_v7/figure1_pipeline_schematic.png)
+![Figure 1. GIZMO pipeline schematic.](figures/figure1_pipeline_schematic.png)
 
 We verified that the F-space cohort separation is *disease-driven, not modality-driven*: across the 2,732 patients projected into F-space, the silhouette score by cohort label is 0.252 vs by input modality lineage -0.091, demonstrating that modality membership does not explain the F-space clustering. **Figure 11** shows the two-panel comparison: cohort-colored projection (left) vs modality-colored projection (right). Disease groupings are visually coherent; modality clusters are not.
 
-![Figure 11. F-space clustering is disease-driven, not modality-driven (silhouette: cohort 0.252 vs modality -0.091).](figures_v7/figure11_patient_f_space.png)
+![Figure 11. F-space clustering is disease-driven, not modality-driven (silhouette: cohort 0.252 vs modality -0.091).](figures/figure11_patient_f_space.png)
 
 ---
 
@@ -136,7 +136,7 @@ We freeze the key-gene curation *before* inspecting any α-PC basin contents. Th
 
 The framework recovers source-paper mechanism genes systematically, not anecdotally. **Figure 2** shows the full 11 × 10 cell heatmap of AUROC with p<0.05 and p<0.01 markers. Failure modes (Gao_RA below chance; CorEvitas_RA NS) are reported transparently in §5.
 
-![Figure 2. Quantitative interpretability evaluation across 11 cohorts.](figures_v7/figure2_interpretability.png)
+![Figure 2. Quantitative interpretability evaluation across 11 cohorts.](figures/figure2_interpretability.png)
 
 **Annotation-density confound controlled.** The degree- and PageRank-preserving null controls for substrate connectivity but not for *annotation density*: pathway-curated genes (the source-paper key genes) and substrate-edge-rich nodes (Reactome-annotated genes) are correlated. To control this confound, we re-ran the same AUROC test against a **Reactome-reaction-degree-preserving null** that samples N genes from the same Reactome-reaction-degree decile distribution as the curated key-gene set. **Under this stricter null, 19 of 110 cohort × α-PC × sign cells survive p < 0.05; 7 of 11 cohorts pass.** Crohn (5/10 cells; AUROC 0.911 at α-PC4- thiopurine metabolism MPG/APEX1/TPMT/NUDT15), HMP2_IBD_CD (4/10; best at α-PC4- AUROC 0.834 — autophagy/inflammasome NOD2/ATG16L1/IL23R/CARD9/NLRP3 — despite null median 0.735, the highest of any cohort), IDH_glioma (3/10; 0.839 at α-PC3+ IDH-mut axis), Filbin_COVID (3/10; 0.814 at α-PC1-), Su_COVID (2/10; 0.868 at α-PC3+), TCGA_LUAD (1/10; 0.823 at α-PC4-), and TCGA_IDH_glioma (1/10; 0.730 at α-PC4-) survive. KMPLOT_BRCA (best p = 0.080; null median 0.597) and the three RA cohorts (best p = 0.139–0.263) do not.
 
@@ -209,7 +209,7 @@ We test F-derived features for survival/mortality prediction on TCGA_LUAD (n = 5
 
 Per-α-PC ablation under matched canonical preprocessing reveals that F-α-PCs match or exceed PCA-on-input PCs at the best-single-PC level across all four cohorts (Δ best-PC: KMPLOT +0.001, TCGA_LUAD +0.033, TCGA_IDH **+0.138**, Filbin -0.002). The substrate-projection's largest discrimination gain over PCA appears on TCGA_IDH, where the training label (IDH-mut/wt) is itself a canonical glioma prognostic axis with graph-coherent biology (IDH1/IDH2/D2HGDH/L2HGDH → 2HG → α-KG-dependent dioxygenases). **Figure 6** plots per-PC discrimination for F-α-PCs vs PCA-PCs across all four cohorts.
 
-![Figure 6. Per-α-PC F-features vs PCA-on-input ablation across four cohorts.](figures_v7/figure6_f_vs_pca_per_pc.png)
+![Figure 6. Per-α-PC F-features vs PCA-on-input ablation across four cohorts.](figures/figure6_f_vs_pca_per_pc.png)
 
 ## 4.3 Per-basin patient activation scores name the prognostic mechanism
 
@@ -228,15 +228,15 @@ The Filbin α-PC1- basin (BGN, DCN, ACAN, VCAN, CTSL, CTSK, MMP13, FMOD, LUM, CS
 
 **Substrate-curation artifact disclosure.** The Filbin α-PC1- basin includes three enamel-formation proteins (AMTN, ENAM, AMELX) that have no known lung-pathology rationale. These genes are substrate-connected to the proteoglycan core via Reactome's "extracellular matrix organization" reaction node, which includes enamel-mineralization sub-reactions. Their presence in the basin is a *substrate-curation artifact* — the basin extraction inherits Reactome's annotation choices — not a biological claim about lung disease. The basin's prognostic discrimination is driven by the proteoglycan core (BGN, DCN, VCAN, LUM, FMOD, CSPG4/5) and cathepsin/MMP enzymes (CTSL, CTSK, MMP13, MMP20), which ARE documented in ARDS pathology. We report this honestly because basin extraction is downstream of substrate curation; users should inspect basin contents critically and discount substrate-curation noise.
 
-![Figure 4. Per-basin patient activation scores → survival/mortality discrimination across 4 cohorts.](figures_v7/figure4_basin_survival.png)
+![Figure 4. Per-basin patient activation scores → survival/mortality discrimination across 4 cohorts.](figures/figure4_basin_survival.png)
 
-![Figure 9. Filbin_COVID ECM-degradation basin as substrate sub-graph (the AUC 0.776 case study).](figures_v7/figure9_filbin_ecm_basin_network.png)
+![Figure 9. Filbin_COVID ECM-degradation basin as substrate sub-graph (the AUC 0.776 case study).](figures/figure9_filbin_ecm_basin_network.png)
 
 ## 4.4 F-basins and PCA components read orthogonal prognostic biology
 
 Direct gene-overlap comparison between each cohort's best F-α-PC basin and its best PCA-on-input prognostic component reveals *non-overlapping* gene panels: TCGA_LUAD F-basin (complement: B2M, C3, C4A-C9, CFB, CFH, CFI) shares 2/68 genes with PCA's lung-tissue-identity panel (SFTPC, SCGB1A1, CLDN18, SFTPA1/2 — alveolar epithelium / surfactant). TCGA_IDH F-basin (DNAAF1-5, DRC1, NME8) shares 0/7 genes with PCA's cellular activation panel (CLIC1, S100A11, TMSL3, CEP68). **Filbin F-basin (ECM degradation) shares 0/18 genes with PCA's organ-damage acute-phase panel (NTproBNP, FGF23, FABP1, BAX, CALCA)**. The two approaches read *orthogonal* prognostic biology — PCA captures dominant cohort variance (tissue identity, generic organ damage); F-basins capture substrate-coherent mechanism (immune infiltrate, ECM degradation, ciliary dysfunction). They achieve comparable discrimination (within 0.06 across cohorts) by *naming different axes of the same patient outcome*. **Figure 5** quantifies the gene-panel orthogonality across three cohorts.
 
-![Figure 5. F-basins and PCA-best-PC select orthogonal gene panels.](figures_v7/figure5_f_pca_orthogonal.png)
+![Figure 5. F-basins and PCA-best-PC select orthogonal gene panels.](figures/figure5_f_pca_orthogonal.png)
 
 ## 4.5 Cross-cohort basin conservation
 
@@ -244,11 +244,11 @@ Direct gene-overlap comparison between each cohort's best F-α-PC basin and its 
 
 Disease-specific subspecialty biology lands on the same category but selects *different* gene subsets: Filbin's ECM-degradation basin (proteoglycan + cathepsin + MMP) and TCGA_LUAD's ECM-structural basin (focal adhesion + COL17A1) **share zero genes** despite both expressing as "collagen/ECM." The framework distinguishes biological subspecialty within a shared categorical vocabulary — COVID's matrix degradation by neutrophil enzymes is mechanistically distinct from LUAD's tumor stromal remodeling, and the substrate's coordinate system surfaces both correctly under the same naming. **Figure 3** is the full disease × biology activation matrix with PC indices annotated. **Figure 8** shows the conserved mitochondrial OXPHOS basin as the substrate sub-graph in two unrelated cohorts (TCGA_IDH glioma and KMPLOT breast cancer). **Figure 10** is a chord diagram of all 36 cross-cohort conserved basin pairs.
 
-![Figure 3. Disease × biochemical-neighborhood activation matrix.](figures_v7/figure3_activation_matrix.png)
+![Figure 3. Disease × biochemical-neighborhood activation matrix.](figures/figure3_activation_matrix.png)
 
-![Figure 8. Mitochondrial OXPHOS basin as substrate sub-graph: conserved across unrelated cohorts.](figures_v7/figure8_oxphos_basin_network.png)
+![Figure 8. Mitochondrial OXPHOS basin as substrate sub-graph: conserved across unrelated cohorts.](figures/figure8_oxphos_basin_network.png)
 
-![Figure 10. Cross-cohort basin conservation chord diagram (36 conserved pairs across 11 cohorts).](figures_v7/figure10_chord_conservation.png)
+![Figure 10. Cross-cohort basin conservation chord diagram (36 conserved pairs across 11 cohorts).](figures/figure10_chord_conservation.png)
 
 ## 4.6 Honest scope and a structural constraint on biology-capture
 
@@ -285,7 +285,7 @@ The choice is empirically diagnosed by a per-cohort smoothness statistic — we 
 
 **Honest scope of s_cohort as a diagnostic:** the statistic *correctly identifies* TCGA_IDH (low s = 0.13) as the cohort where canonical preprocessing misaligns the mechanism axis and within-patient z-score is required to surface it; this matches the §3.4 finding. **But s does not cleanly predict canonical-vs-z-score across all failure modes**: Gao_RA has high s = 0.59 (hub-aligned variance) AND fails the canonical AUROC test (0.406 below chance), because Gao's curated key genes (IL6/TNF/CRP/IL1B) are themselves hub-popular and the framework cannot distinguish the cohort's specific signal from generic hub-inflammatory activity. Two different failure modes (mechanism-axis-not-dominant under canonical preprocessing; mechanism-genes-too-generic-vs-hubs) are not separable with a single statistic. v7 reports s as one diagnostic dimension; a complete preprocessing-selection rule requires additional cohort-level features (e.g., curated-gene-vs-hub overlap) that we have not validated prospectively. **Figure 7** quantifies the preprocessing scope: TCGA_IDH mito-2HG anchor rank shifts from 6,355 (canonical) to 26 (z-score).
 
-![Figure 7. Scope conditions: preprocessing choice is task-specific.](figures_v7/figure7_preprocessing_scope.png)
+![Figure 7. Scope conditions: preprocessing choice is task-specific.](figures/figure7_preprocessing_scope.png)
 
 ## 5.2 Within-patient z-score: pre-registration (held-out validation deferred to v8)
 

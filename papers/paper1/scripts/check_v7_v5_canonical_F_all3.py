@@ -4,6 +4,8 @@ Confirms whether the TCGA_IDH rescue (v5-canonical 0.824 vs z-scored 0.790)
 generalizes to KMPLOT_BRCA and TCGA_LUAD.
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, json, time
 from pathlib import Path
 import numpy as np
@@ -11,7 +13,7 @@ import pandas as pd
 from sklearn.model_selection import KFold
 from sklearn.preprocessing import StandardScaler
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 ZS_DIR = RESULTS / 'zscored'
 SNAPSHOT = RESULTS / '_pre_zscore_snapshot_20260607'
@@ -50,7 +52,7 @@ def cox_cindex_cv(X, time_arr, event_arr, label, n_splits=5, seed=42):
 
 
 def load_kmplot_surv():
-    KMPLOT_SURV = Path('/home/jgardner/gitlab-old/'
+    KMPLOT_SURV = Path(os.environ.get('GIZMO_EXTERNAL_DATA', str(Path.home() / 'gitlab-old')) + '/'
                         'd2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/'
                         'KMPLOT_BRCA_EXPRESSION/DATA/KMPLOT_BRCA_SURVIVAL.txt')
     surv = pd.read_csv(KMPLOT_SURV, sep='\t')

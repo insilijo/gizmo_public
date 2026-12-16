@@ -6,6 +6,8 @@ bridges in the middle. Spring layout with bias.
 """
 from __future__ import annotations
 
+import os
+from pathlib import Path
 import sys
 import textwrap
 from collections import defaultdict
@@ -22,7 +24,7 @@ from matplotlib.colors import to_rgba
 from scipy.spatial import ConvexHull
 from sklearn.decomposition import PCA
 
-REPO = Path("/home/jgardner/GIZMO")
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[2])))
 RESULTS = REPO / "benchmarks/results"
 UR = RESULTS / "unsupervised"
 FIG = RESULTS / "figures"

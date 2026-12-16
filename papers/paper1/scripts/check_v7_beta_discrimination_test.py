@@ -3,18 +3,20 @@
 If F-features C-index ≈ PCA-on-F C-index, β/α adds no discrimination value over direct PCA.
 If F-features > PCA-on-F, β/α provides extra useful features.
 """
+import os
+from pathlib import Path
 import sys, json
 import numpy as np
 import pandas as pd
 from pathlib import Path
-sys.path.insert(0, '/home/jgardner/GIZMO')
+sys.path.insert(0, (os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 from gizmo.export.json_export import read_json
 from gizmo.inference.projection import build_biochem_subgraph
 from sklearn.decomposition import PCA
 from sklearn.model_selection import KFold
 from sklearn.preprocessing import StandardScaler
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 SNAPSHOT = REPO / 'benchmarks/results/unsupervised/_pre_zscore_snapshot_20260607'
 mg = read_json(REPO / 'data/processed/human_full/graph.json')
 geom = build_biochem_subgraph(mg, hub_cap=200)
@@ -22,7 +24,7 @@ log_pr = geom.log_pr
 
 # Loaders (re-using minimal from prior scripts)
 def load_kmplot():
-    KMPLOT_SURV = Path('/home/jgardner/gitlab-old/d2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/KMPLOT_BRCA_EXPRESSION/DATA/KMPLOT_BRCA_SURVIVAL.txt')
+    KMPLOT_SURV = Path(os.environ.get('GIZMO_EXTERNAL_DATA', str(Path.home() / 'gitlab-old')) + '/d2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/KMPLOT_BRCA_EXPRESSION/DATA/KMPLOT_BRCA_SURVIVAL.txt')
     surv = pd.read_csv(KMPLOT_SURV, sep='\t')
     surv['AffyID'] = surv['AffyID'].astype(str)
     surv = surv.dropna(subset=['Death_event (1=death)','Death_time']).copy()

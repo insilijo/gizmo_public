@@ -14,6 +14,8 @@ question is whether the three orthogonal axes coordinate in *any* TB-related
 biology trajectory, or only in cure trajectories specifically.
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, gzip, json, gc
 from pathlib import Path
 from collections import Counter, defaultdict
@@ -22,7 +24,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'benchmarks'))

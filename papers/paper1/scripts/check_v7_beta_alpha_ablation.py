@@ -3,16 +3,18 @@
 If PCA-on-F captures the same α-PC structure, β is unnecessary.
 If β-removal changes the principal directions, β provides interpretive separation.
 """
+import os
+from pathlib import Path
 import sys, json
 import numpy as np
 import pandas as pd
 from pathlib import Path
-sys.path.insert(0, '/home/jgardner/GIZMO')
+sys.path.insert(0, (os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 from gizmo.export.json_export import read_json
 from gizmo.inference.projection import build_biochem_subgraph
 from sklearn.decomposition import PCA
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 SNAPSHOT = REPO / 'benchmarks/results/unsupervised/_pre_zscore_snapshot_20260607'
 ZS = REPO / 'benchmarks/results/unsupervised/zscored'
 

@@ -4,6 +4,8 @@ Quick standalone check to confirm whether β degenerates in Olink-only data
 OR whether β is genuinely the disease-state axis that doesn't shift longitudinally.
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys
 from pathlib import Path
 from collections import Counter
@@ -11,7 +13,7 @@ from collections import Counter
 import numpy as np
 import pandas as pd
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'benchmarks'))
 

@@ -14,6 +14,8 @@ Replicated in GSE94438 multi-timepoint (n=69):
   PC3↔PC5: ρ=+0.60; PC3↔WP5: ρ=+0.73; PC5↔WP5: ρ=+0.77
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, json
 from pathlib import Path
 from collections import Counter
@@ -21,7 +23,7 @@ from collections import Counter
 import numpy as np
 from scipy.stats import spearmanr, mannwhitneyu, ttest_1samp
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 CACHE = RESULTS / 'cohort_alpha_cache'
 

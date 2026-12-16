@@ -21,7 +21,7 @@ _KEGG_PREFIX = re.compile(r"^(C\d{5})_(.+)$")
 _HMDB_PREFIX = re.compile(r"^(HMDB\d+)_(.+)$")
 
 # Lipid species-level handling intentionally NOT done here — see
-# /home/jgardner/papers/lipid_aware_propagation/ROADMAP.md for the
+# ~/papers/lipid_aware_propagation/ROADMAP.md for the
 # follow-up paper. Class-collapse loses chain-length information that
 # carries discriminative biology (e.g., desaturation index, elongation
 # state). The proper extension is a hierarchical lipid graph

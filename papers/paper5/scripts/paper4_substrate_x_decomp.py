@@ -12,6 +12,8 @@ substrate-aware regardless of the decomposition method choice (PCA-only is
 not load-bearing; substrate-awareness is).
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, gc
 from pathlib import Path
 
@@ -20,7 +22,7 @@ import pandas as pd
 from sklearn.decomposition import PCA, NMF, FastICA, FactorAnalysis
 from sklearn.metrics import roc_auc_score
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 CACHE = RESULTS / 'cohort_alpha_cache'
 SCAN = RESULTS / 'cross_indication_scan'

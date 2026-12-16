@@ -1,10 +1,12 @@
 """Step 2: load TB only, load saved Filbin-PC5 eigvec, run B/D/E."""
+import os
+from pathlib import Path
 import sys, json, gc
 from pathlib import Path
 import numpy as np
 from scipy.stats import mannwhitneyu
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'benchmarks'))

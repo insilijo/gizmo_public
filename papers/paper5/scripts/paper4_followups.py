@@ -20,6 +20,8 @@
 Re-solves MAP per cohort to obtain α-PC components (not saved in prior runs).
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, json, gzip
 from pathlib import Path
 from collections import Counter
@@ -33,7 +35,7 @@ from sklearn.model_selection import LeaveOneOut
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import roc_auc_score
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'benchmarks'))

@@ -15,6 +15,8 @@ If substrate-matched-PCA drops toward F-features, F's underperformance was
 due to input-universe asymmetry (not the substrate projection itself).
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, json, time
 from pathlib import Path
 import numpy as np
@@ -23,7 +25,7 @@ from sklearn.decomposition import PCA
 from sklearn.model_selection import KFold
 from sklearn.preprocessing import StandardScaler
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 ZS_DIR = RESULTS / 'zscored'
 sys.path.insert(0, str(REPO))
@@ -69,10 +71,10 @@ def cox_cindex_cv(X, time_arr, event_arr, label, n_splits=5, seed=42):
 
 
 def load_kmplot_setup():
-    KMPLOT_SURV = Path('/home/jgardner/gitlab-old/'
+    KMPLOT_SURV = Path(os.environ.get('GIZMO_EXTERNAL_DATA', str(Path.home() / 'gitlab-old')) + '/'
                         'd2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/'
                         'KMPLOT_BRCA_EXPRESSION/DATA/KMPLOT_BRCA_SURVIVAL.txt')
-    KMPLOT_XP = Path('/home/jgardner/gitlab-old/'
+    KMPLOT_XP = Path(os.environ.get('GIZMO_EXTERNAL_DATA', str(Path.home() / 'gitlab-old')) + '/'
                       'd2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/'
                       'KMPLOT_BRCA_EXPRESSION/KMPLOT_BRCA_XP_NORMALIZED_CLEANED.tsv')
     surv = pd.read_csv(KMPLOT_SURV, sep='\t')
@@ -135,7 +137,7 @@ def load_tcga_luad_setup():
 
 def load_tcga_idh_setup():
     CLIN = Path.home() / '.cache' / 'tcga_idh' / 'lgggbm_tcga_pub_clinical.tsv'
-    EXPR = Path('/home/jgardner/gitlab-old/'
+    EXPR = Path(os.environ.get('GIZMO_EXTERNAL_DATA', str(Path.home() / 'gitlab-old')) + '/'
                  'd2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/'
                  'TCGA_BRAIN_EXPRESSION/TCGA_GBM_and_LGG_PREPROCESSED_RNASEQ_EXPRESSION.tsv')
     clin = pd.read_csv(CLIN, sep='\t')

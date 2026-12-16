@@ -11,6 +11,8 @@ Outputs:
     compare AUC distribution to actual Wang PC AUCs.
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, gc
 from pathlib import Path
 
@@ -18,7 +20,7 @@ import numpy as np
 from sklearn.decomposition import PCA
 from sklearn.metrics import roc_auc_score
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 CACHE = RESULTS / 'cohort_alpha_cache'
 SCAN = RESULTS / 'cross_indication_scan'

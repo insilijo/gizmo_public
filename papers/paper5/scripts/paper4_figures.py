@@ -11,6 +11,8 @@ Generates:
 All figures saved as PNG (300 dpi) to benchmarks/results/figures/paper4/
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, gc
 from pathlib import Path
 
@@ -22,7 +24,7 @@ import matplotlib.pyplot as plt
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 CACHE = RESULTS / 'cohort_alpha_cache'
 SCAN = RESULTS / 'cross_indication_scan'

@@ -16,6 +16,8 @@ Output:
 """
 from __future__ import annotations
 
+import os
+from pathlib import Path
 import sys
 from pathlib import Path
 
@@ -24,7 +26,7 @@ import pandas as pd
 from PIL import Image, ImageDraw, ImageFont
 from sklearn.decomposition import PCA
 
-REPO = Path("/home/jgardner/GIZMO")
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[2])))
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "benchmarks"))
 sys.path.insert(0, str(REPO / "benchmarks/figures"))

@@ -32,6 +32,8 @@ Output: reaction_contraction_test_<cohort>.tsv + side-by-side basin PNG.
 """
 from __future__ import annotations
 
+import os
+from pathlib import Path
 import sys
 from pathlib import Path
 
@@ -46,7 +48,7 @@ from scipy.sparse.linalg import LinearOperator, cg, expm_multiply
 from sklearn.decomposition import PCA
 from sklearn.metrics import roc_auc_score
 
-REPO = Path("/home/jgardner/GIZMO")
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[2])))
 RESULTS = REPO / "benchmarks/results"
 UR = RESULTS / "unsupervised"
 FIG = RESULTS / "figures"

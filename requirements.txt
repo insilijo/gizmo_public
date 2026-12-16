@@ -21,3 +21,10 @@ Pillow>=10.0,<12.0       # PIL — composite figure assembly
 
 # optional, for some diagnostics
 statsmodels>=0.14,<1.0   # Mann-Whitney + permutation null
+
+# Paper 1 scripts that the base list missed
+lifelines>=0.27,<1.0     # Cox C-index in the §4.2–4.4 survival checks
+openpyxl>=3.1,<4.0       # Filbin clinical and Olink .xlsx inputs
+
+# tests
+pytest>=7.0

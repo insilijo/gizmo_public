@@ -14,6 +14,8 @@ flat HERE too, the "β = immune-metabolic set point that persists past cure"
 claim generalizes to TB.
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, json, gzip
 from pathlib import Path
 from collections import Counter
@@ -21,7 +23,7 @@ from collections import Counter
 import numpy as np
 import pandas as pd
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 COHORT_DIR = REPO / 'data/cohorts/GSE89403_TB_treat'
 

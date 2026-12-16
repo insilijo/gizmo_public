@@ -14,6 +14,8 @@ Tests:
       under TB treatment)?
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, gc, gzip
 from pathlib import Path
 
@@ -24,7 +26,7 @@ from sklearn.metrics import roc_auc_score
 from scipy.optimize import nnls
 from scipy.stats import mannwhitneyu, spearmanr, kruskal
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 CACHE = RESULTS / 'cohort_alpha_cache'
 SCAN = RESULTS / 'cross_indication_scan'

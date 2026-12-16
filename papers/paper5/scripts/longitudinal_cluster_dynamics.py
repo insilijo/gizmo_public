@@ -15,6 +15,8 @@ direct evidence the framework captures treatment-induced phenotype change
 at the subtype level.
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, json
 from pathlib import Path
 from collections import Counter
@@ -24,7 +26,7 @@ from sklearn.decomposition import PCA
 from sklearn.cluster import KMeans
 from scipy.stats import fisher_exact
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'benchmarks'))

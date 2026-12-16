@@ -1,15 +1,17 @@
 """Basin 5% threshold sensitivity: re-extract at {1, 2, 5, 10, 15}% quantiles
 and report cross-cohort Jaccard conservation rate at each."""
+import os
+from pathlib import Path
 import sys, json
 import numpy as np
 import networkx as nx
 from pathlib import Path
-sys.path.insert(0, '/home/jgardner/GIZMO')
+sys.path.insert(0, (os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 from gizmo.export.json_export import read_json
 from gizmo.inference.projection import build_biochem_subgraph
 from sklearn.decomposition import PCA
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 SNAPSHOT = REPO / 'benchmarks/results/unsupervised/_pre_zscore_snapshot_20260607'
 
 mg = read_json(REPO / 'data/processed/human_full/graph.json')

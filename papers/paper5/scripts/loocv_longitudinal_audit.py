@@ -17,6 +17,8 @@ Saves _scores so DeLong CI + label-shuffle permutation null can be run
 post-hoc by loocv_perm_and_ci_longitudinal.py.
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, json, gzip, re
 from pathlib import Path
 from collections import Counter
@@ -26,7 +28,7 @@ import pandas as pd
 from sklearn.decomposition import PCA
 from sklearn.metrics import roc_auc_score
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'benchmarks'))

@@ -5,6 +5,8 @@ on each individual α-PC, but using the v5-canonical F (from the
 _pre_zscore_snapshot_20260607/) instead of the mixed-preprocessing F.
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys, json, time
 from pathlib import Path
 import numpy as np
@@ -15,7 +17,7 @@ from sklearn.model_selection import KFold
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import roc_auc_score
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 RESULTS = REPO / 'benchmarks/results/unsupervised'
 ZS_DIR = RESULTS / 'zscored'
 SNAPSHOT = RESULTS / '_pre_zscore_snapshot_20260607'
@@ -110,7 +112,7 @@ def per_pc_ablation(cohort_name, alpha_pcs, y_or_te, kind='auc'):
 
 
 def load_kmplot_surv():
-    KMPLOT_SURV = Path('/home/jgardner/gitlab-old/'
+    KMPLOT_SURV = Path(os.environ.get('GIZMO_EXTERNAL_DATA', str(Path.home() / 'gitlab-old')) + '/'
                         'd2f483672c0239f6d7dd3c9ecee6deacbcd59185855625902a8b1c1a3bd67440/'
                         'KMPLOT_BRCA_EXPRESSION/DATA/KMPLOT_BRCA_SURVIVAL.txt')
     surv = pd.read_csv(KMPLOT_SURV, sep='\t')
@@ -160,7 +162,7 @@ def load_idh_surv():
 
 
 def load_filbin_outcome():
-    wb = openpyxl.load_workbook('/home/jgardner/.cache/filbin_mgh_covid/Clinical_Metadata.xlsx',
+    wb = openpyxl.load_workbook(str(Path.home()) + '/.cache/filbin_mgh_covid/Clinical_Metadata.xlsx',
                                   read_only=True)
     ws = wb['Subject-level metadata']
     rows = list(ws.iter_rows(values_only=True))

@@ -12,6 +12,8 @@ ARI distribution → cluster stability assessment:
 Plus per-patient consensus matrix: P(same_cluster | i, j) across bootstraps.
 """
 from __future__ import annotations
+import os
+from pathlib import Path
 import sys
 from pathlib import Path
 
@@ -23,7 +25,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-REPO = Path('/home/jgardner/GIZMO')
+REPO = Path((os.environ.get('GIZMO_ROOT') or str(Path(__file__).resolve().parents[3])))
 SCAN = REPO / 'benchmarks/results/unsupervised/cross_indication_scan'
 FIGDIR = REPO / 'benchmarks/results/figures/paper4'
 FIGDIR.mkdir(parents=True, exist_ok=True)
