@@ -86,37 +86,6 @@ def _load_cohort(name: str):
     return out
 
 
-def _within_patient_zscore(data, log_transform=True):
-    """Within-patient log + z-score (the canonical Paper 1 v6 preprocessing).
-
-    For each patient, take all positive feature values, optionally
-    log2(v+1)-transform, then z-score using THIS patient's own mean and std.
-    Replaces both cross-cohort feature normalization and modality-global-std
-    schemes — empirically more robust (Ablation 3, IDH-glioma + LUAD).
-    """
-    out = {}
-    for sid, gene_dict in data.items():
-        vals = np.array([v for v in gene_dict.values() if v > 0],
-                         dtype=np.float64)
-        if len(vals) < 10:
-            out[sid] = {}
-            continue
-        if log_transform:
-            xs = np.log2(vals + 1.0)
-        else:
-            xs = vals
-        mu, sd = xs.mean(), xs.std() + 1e-9
-        zd = {}
-        for g, v in gene_dict.items():
-            if v > 0:
-                if log_transform:
-                    zd[g] = float((np.log2(v + 1.0) - mu) / sd)
-                else:
-                    zd[g] = float((v - mu) / sd)
-        out[sid] = zd
-    return out
-
-
 def _per_feature_zscore(data, samples, feat_keys):
     """Legacy per-feature z-score across samples (pre-v6 preprocessing).
 
@@ -159,7 +128,7 @@ def _build_modality_setups(prot, metab, samples, geometry, *,
     (Ablation 3 confirmed it as the cleanest single-variable improvement).
     """
     from gizmo.evidence.mappers import GeneMapper, MetaboliteMapper
-    from gizmo.inference.projection import ModalitySetup
+    from gizmo.inference.projection import ModalitySetup, _within_patient_zscore
 
     setups = []
 
@@ -176,7 +145,12 @@ def _build_modality_setups(prot, metab, samples, geometry, *,
         if prot_node:
             cohort_prot = {s: prot[s] for s in samples if s in prot}
             if zscore_input:
-                data_p = _within_patient_zscore(cohort_prot, log_transform=True)
+                # Same rule as metabolomics below: negative values mean the
+                # loader already delivered log-scale data (e.g. Olink NPX),
+                # which must not be log-transformed again.
+                any_neg_p = any(v < 0 for s in cohort_prot.values() for v in s.values())
+                data_p = _within_patient_zscore(cohort_prot,
+                                                  log_transform=not any_neg_p)
             else:
                 data_p = _per_feature_zscore(cohort_prot, samples, prot_node)
             feat_cols_p = [(f, geometry.nid_idx[prot_node[f]]) for f in prot_node]

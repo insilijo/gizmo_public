@@ -41,10 +41,17 @@ def _within_patient_zscore(
 ) -> dict[str, dict[str, float]]:
     """Within-patient log + z-score preprocessing (Paper 1 v6 §5 diagnostic).
 
-    For each patient, take the patient's positive feature values, optionally
+    For each patient, take the patient's usable feature values, optionally
     ``log2(v + 1)``-transform, then z-score using **this patient's own** mean
-    and std. Patients with fewer than ``min_features`` positive features are
+    and std. Patients with fewer than ``min_features`` usable features are
     excluded.
+
+    Usable means: with ``log_transform=True`` (raw intensities), values > 0,
+    so a zero is treated as not detected; with ``log_transform=False``
+    (already-log data such as Olink NPX or log abundances), every finite
+    value, negatives and zeros included. Earlier versions applied the > 0
+    filter in both branches, which silently dropped every below-zero
+    measurement from already-log data and biased each patient's mean and std.
 
     Used as a fine-grained subtype/anchor-recovery diagnostic preprocessing
     (Manuscript v6 §5 + Methods §"Within-patient z-score") that surfaces
@@ -67,21 +74,21 @@ def _within_patient_zscore(
     dict[patient_id, dict[feature_name, z_scored_value]]
         Same shape as input; values replaced by per-patient z-scores.
     """
+    def _usable(v) -> bool:
+        if v is None or not np.isfinite(v):
+            return False
+        return v > 0 if log_transform else True
+
     out = {}
     for sid, feat_dict in data.items():
-        vals = np.array([v for v in feat_dict.values() if v > 0],
-                         dtype=np.float64)
-        if len(vals) < min_features:
+        kept = {f: float(v) for f, v in feat_dict.items() if _usable(v)}
+        if len(kept) < min_features:
             out[sid] = {}
             continue
+        vals = np.fromiter(kept.values(), dtype=np.float64, count=len(kept))
         xs = np.log2(vals + 1.0) if log_transform else vals
         mu, sd = xs.mean(), xs.std() + 1e-9
-        zd = {}
-        for f, v in feat_dict.items():
-            if v > 0:
-                x = np.log2(v + 1.0) if log_transform else v
-                zd[f] = float((x - mu) / sd)
-        out[sid] = zd
+        out[sid] = {f: float((x - mu) / sd) for f, x in zip(kept, xs)}
     return out
 
 
