@@ -64,11 +64,13 @@ The default smoothing operator uses 0.1 × (mean data weight) / (median Laplacia
 
 ## 2.3 β/α decomposition and signed basins
 
-We decompose F into a scalar projection on the substrate's log-PageRank direction and an orthogonal residual:
+We decompose each patient's unit-normalised state vector $\hat F_p = F_p / \|F_p\|_2$ into a regression slope on the substrate's log-PageRank direction and a residual orthogonal to it. With $x = \log_{10}\mathrm{PR}$, $\bar x$ its mean over nodes and $\bar F_p$ the mean of $\hat F_p$ over nodes:
 
-$$ \beta_p = \langle F_p, \log\mathrm{PR} \rangle / \|\log\mathrm{PR}\|^2 \qquad \alpha_p = F_p - \beta_p \log\mathrm{PR} $$
+$$ \beta_p = \frac{\mathrm{cov}_{\text{nodes}}(\hat F_p, x)}{\mathrm{var}_{\text{nodes}}(x)} \qquad \alpha_p = \hat F_p - \bar F_p \mathbf{1} - \beta_p (x - \bar x \mathbf{1}) $$
 
-The hub direction (log-PR) is *substrate-fixed and data-independent* — the same vector regardless of cohort. β is therefore a 1-D summary of the patient's projection onto the substrate's natural hub axis (heuristically interpretable as a phenotype-presentation magnitude when the substrate has biology-loaded hubs; the hub-bias confound is a Methods-section diagnostic, not a substantive claim). α is a 38,148-D orthogonal-to-hub residual.
+β is therefore invariant to the overall scale of $F_p$ and to any constant offset of the log scale (for example, the choice of log base offset or a PageRank normalisation constant); α is orthogonal to both the constant vector and the centred log-PR direction.
+
+The hub direction (log-PR) is *substrate-fixed and data-independent* — the same vector regardless of cohort. β is therefore a 1-D summary of how strongly the patient's state aligns with the substrate's natural hub axis (heuristically interpretable as phenotype presentation on hub-loaded biology when the substrate has biology-loaded hubs; the hub-bias confound is a Methods-section diagnostic, not a substantive claim). α is a 38,148-D orthogonal-to-hub residual.
 
 PCA on α surfaces variance directions in the substrate-coordinate residual. For each α-PC × sign, the *basin* is the largest connected sub-graph of substrate nodes whose loading is in the top 5% of |loading| AND shares the same sign — a graph-coherent biological neighborhood named directly by substrate-node attributes. We extract basins separately for each α-PC × {+, −} cell and use them as the interpretive layer throughout §3-§4.
 
@@ -330,7 +332,7 @@ F is a substrate-projected feature representation, not a prognostic predictor. T
 
 ## 6.4 β/α decomposition honest restatement
 
-The β scalar is the patient's projection onto the substrate's log-PageRank direction — a substrate-fixed, data-independent axis. Heuristically, this is interpretable as the patient's "phenotype-presentation magnitude" on substrate-hub-loaded biology (transcription factors, signaling cascades, immune complexes are over-represented at substrate hubs). The hub-bias confound is real: the substrate-PR distribution is biased toward transcriptional/signaling genes, and the β axis inherits that bias. We report β as a diagnostic axis rather than a primary contribution, with the understanding that downstream methods working in substrate coordinates may want to normalize or whiten the hub direction differently.
+The β scalar is the slope of the patient's unit-normalised state on the substrate's log-PageRank direction — a substrate-fixed, data-independent axis. Because F is unit-normalised first, β measures alignment, not overall magnitude. Heuristically, it is interpretable as the patient's phenotype presentation on substrate-hub-loaded biology (transcription factors, signaling cascades, immune complexes are over-represented at substrate hubs). The hub-bias confound is real: the substrate-PR distribution is biased toward transcriptional/signaling genes, and the β axis inherits that bias. We report β as a diagnostic axis rather than a primary contribution, with the understanding that downstream methods working in substrate coordinates may want to normalize or whiten the hub direction differently.
 
 ## 6.5 Preprocessing matters more than substrate edge gaps for GoF biology
 
@@ -368,7 +370,7 @@ Default ρ = 10⁻³. Default λ = 0.1 × (mean data weight per modality) / (med
 
 ## 7.3 β/α decomposition
 
-$\beta_p = \langle F_p, \log\mathrm{PR} \rangle / \|\log\mathrm{PR}\|^2$, $\alpha_p = F_p - \beta_p \log\mathrm{PR}$. The log-PR direction is the substrate-fixed log-PageRank vector (computed once from the substrate; data-independent).
+$\hat F_p = F_p / \|F_p\|_2$; $\beta_p = \mathrm{cov}_{\text{nodes}}(\hat F_p, x) / \mathrm{var}_{\text{nodes}}(x)$ with $x = \log_{10}\mathrm{PR}$; $\alpha_p = \hat F_p - \bar F_p \mathbf{1} - \beta_p (x - \bar x \mathbf{1})$. The log-PR direction is the substrate-fixed log-PageRank vector (computed once from the substrate; data-independent). This is the definition implemented in `gizmo.inference.projection.decompose_beta_alpha` and used for every β, ‖α‖ and α-PC value in this paper. It is not the raw inner product $\langle F_p, \log\mathrm{PR}\rangle / \|\log\mathrm{PR}\|$: because $\log_{10}\mathrm{PR} < 0$ elementwise and $F \ge 0$, that quantity is always negative, tracks $\|F_p\|$ almost exactly, and shifts under a constant offset of the log scale.
 
 ## 7.4 Signed-basin extraction
 

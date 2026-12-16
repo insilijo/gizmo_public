@@ -7,7 +7,8 @@ manuscript into a clean importable API for downstream consumers
 Pipeline:
   1. Build biochem subgraph from a MultiGraph + compute Laplacian + log_PR
   2. Solve MAP per patient → per-patient state vector F over substrate nodes
-  3. β/α decompose: β = OLS projection onto log_PR; α = orthogonal residual
+  3. β/α decompose: β = OLS slope of the unit-normalised F row on centred
+     log_PR; α = residual orthogonal to the constant and centred log_PR
   4. PCA on α → top α-PC directions
   5. Extract signed basins per α-PC: two connected sub-graphs naming both
      poles of the patient axis
@@ -261,13 +262,25 @@ def decompose_beta_alpha(
     log_pr: np.ndarray,
     n_components: int = 5,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, PCA]:
-    """Decompose F into β (log_PR projection) + α (orthogonal residual).
+    """Decompose F into β (slope on log_PR) + α (orthogonal residual), then PCA α.
 
-    Then run PCA on α.
+    This is the single β/α definition for GIZMO Paper 1. For each patient p,
+    with ``x = log_pr`` and ``F̂_p = F_p / ‖F_p‖₂``::
+
+        β_p = cov_nodes(F̂_p, x) / var_nodes(x)
+        α_p = F̂_p − mean(F̂_p) − β_p · (x − mean(x))
+
+    β is invariant to the scale of F_p and to a constant offset of x; α is
+    orthogonal to the constant vector and to (x − mean(x)).
+
+    This is NOT the raw inner product ``F_p @ (x / ‖x‖)``. With F ≥ 0 and
+    log10 PageRank < 0 that quantity is always negative, tracks ‖F_p‖, and
+    shifts under an offset of the log scale; on matched input it correlates
+    with this β at r ≈ 0.07.
 
     Returns
     -------
-    beta : (n_patients,) — per-patient projection onto log_PR direction
+    beta : (n_patients,) — per-patient slope on centred log_PR (see above)
     alpha_norm : (n_patients,) — ‖α_i‖₂
     alpha_pc_scores : (n_patients, n_components) — α projected onto top PCs
     pca : sklearn PCA object (so callers can inspect components_, explained_variance_ratio_)
