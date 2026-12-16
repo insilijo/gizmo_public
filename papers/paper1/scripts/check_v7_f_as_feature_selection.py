@@ -78,6 +78,69 @@ def cv_metric(X, y_or_te, kind='auc', n_splits=5, seed=42):
     return float(np.mean(scores)), float(np.std(scores))
 
 
+def _fit_score(X_tr, X_te, y_tr, y_te, kind):
+    """Fit on one training split and score the held-out split (AUC or C-index)."""
+    sc = StandardScaler()
+    Xs_tr = sc.fit_transform(X_tr); Xs_te = sc.transform(X_te)
+    if kind == 'auc':
+        clf = LogisticRegression(max_iter=1000, C=1.0)
+        clf.fit(Xs_tr, y_tr)
+        return roc_auc_score(y_te, clf.predict_proba(Xs_te)[:, 1])
+    from lifelines import CoxPHFitter
+    from lifelines.utils import concordance_index
+    (t_tr, e_tr), (t_te, e_te) = y_tr, y_te
+    cols = [f'f{i}' for i in range(Xs_tr.shape[1])]
+    df = pd.DataFrame(Xs_tr, columns=cols); df['time'] = t_tr; df['event'] = e_tr
+    cph = CoxPHFitter(penalizer=0.01)
+    cph.fit(df, duration_col='time', event_col='event', show_progress=False)
+    rs = cph.predict_partial_hazard(pd.DataFrame(Xs_te, columns=cols)).values
+    return concordance_index(t_te, -rs, e_te)
+
+
+def _take(te, idx, kind):
+    return te[idx] if kind == 'auc' else (te[0][idx], te[1][idx])
+
+
+def nested_best_column(Z, te, kind, n_outer=5, n_inner=5, seed=42):
+    """Nested CV for "pick the best of k candidate scores, then report it".
+
+    For each outer fold, the column of Z with the best inner-CV metric on the
+    outer-training rows is chosen, refit on all outer-training rows and scored
+    on the outer-test rows. The outer mean is an honest estimate of the
+    select-then-report procedure; the max over columns of plain CV is not
+    (with 7 null columns it sits around 0.58-0.62, not 0.50).
+    Returns (mean, std, chosen column per outer fold).
+    """
+    Z = np.asarray(Z, dtype=float)
+    if Z.ndim == 1:
+        Z = Z.reshape(-1, 1)
+    outer = KFold(n_splits=n_outer, shuffle=True, random_state=seed)
+    scores, chosen = [], []
+    for tr, te_idx in outer.split(Z):
+        inner = KFold(n_splits=n_inner, shuffle=True, random_state=seed + 1)
+        inner_means = []
+        for k in range(Z.shape[1]):
+            vals = []
+            for itr, ite in inner.split(tr):
+                a, b = tr[itr], tr[ite]
+                try:
+                    vals.append(_fit_score(Z[a][:, [k]], Z[b][:, [k]],
+                                           _take(te, a, kind), _take(te, b, kind), kind))
+                except Exception:
+                    continue
+            inner_means.append(np.mean(vals) if vals else -np.inf)
+        k_best = int(np.argmax(inner_means))
+        chosen.append(k_best + 1)
+        try:
+            scores.append(_fit_score(Z[tr][:, [k_best]], Z[te_idx][:, [k_best]],
+                                     _take(te, tr, kind), _take(te, te_idx, kind), kind))
+        except Exception:
+            continue
+    if not scores:
+        return None
+    return float(np.mean(scores)), float(np.std(scores)), chosen
+
+
 def load_v5_F_with_alpha(cohort):
     """Load v5-canonical F + decompose, return F, pids, beta, alpha_norm, alpha_pcs, pca_components."""
     f_path = SNAPSHOT / f'stage3_F_{cohort}_edge_informed.npz'
@@ -286,19 +349,42 @@ def test_cohort(cohort_name, best_pc_1based, kind, top_k=50):
         print(f'  All-7-of-F-selected     {r_all[0]:.3f}  ±{r_all[1]:.3f}',
               flush=True)
 
-    # Best single PC + corresponding F-α-PC value for context
+    # Best single PC. The max over 7 plain-CV estimates is kept only for
+    # comparison with earlier drafts: it is optimistically biased because the
+    # PC is chosen on the same folds it is scored on.
     pca_pcs_aucs = []
     for k in range(min(7, X_sel.shape[1])):
         r = cv_metric(X_sel_pcs[:, k], te, kind=kind)
         if r: pca_pcs_aucs.append(r[0])
     best_pca_sel = max(pca_pcs_aucs) if pca_pcs_aucs else None
 
+    # Honest versions: choose the PC inside each outer training fold.
+    nested_sel = nested_best_column(X_sel_pcs, te, kind)
+    nested_alpha = nested_best_column(alpha_pcs[[pids.index(p) for p in common]], te, kind)
+    # Null calibration: same nested procedure on a permuted outcome.
+    rng = np.random.default_rng(0)
+    perm = rng.permutation(len(common))
+    te_perm = te[perm] if kind == 'auc' else (te[0][perm], te[1][perm])
+    nested_sel_null = nested_best_column(X_sel_pcs, te_perm, kind)
+    print(f'  best-of-7 (unnested, biased) {best_pca_sel}', flush=True)
+    print(f'  best-of-7 nested             {nested_sel}', flush=True)
+    print(f'  best-of-7 nested, null       {nested_sel_null}', flush=True)
+
     return {
         'cohort': cohort_name,
         'F_alpha_pc_used_for_selection': best_pc_1based,
+        'F_alpha_pc_choice_note': ('fixed in advance from v5 results on the same '
+                                    'outcome; see nested_best_alpha_pc for the '
+                                    'selection made inside CV'),
         'n_selected_in_expr': len(selected),
         'top_selected_symbols': selected[:20],
-        'pca_on_F_selected_best_PC': best_pca_sel,
+        'pca_on_F_selected_best_PC_unnested_max': best_pca_sel,
+        'pca_on_F_selected_best_PC_nested': nested_sel[0] if nested_sel else None,
+        'pca_on_F_selected_best_PC_nested_std': nested_sel[1] if nested_sel else None,
+        'pca_on_F_selected_best_PC_nested_chosen': nested_sel[2] if nested_sel else None,
+        'pca_on_F_selected_best_PC_nested_null': nested_sel_null[0] if nested_sel_null else None,
+        'nested_best_alpha_pc': nested_alpha[0] if nested_alpha else None,
+        'nested_best_alpha_pc_chosen': nested_alpha[2] if nested_alpha else None,
         'pca_on_F_selected_all_7': r_all[0] if r_all else None,
     }
 
