@@ -4,7 +4,7 @@ This folder is self-contained. Everything cited by the manuscript lives here: te
 
 ## Contents
 
-- **[MANUSCRIPT.md](MANUSCRIPT.md)** / **[MANUSCRIPT.docx](MANUSCRIPT.docx)** — the manuscript (v7; 8,955 words, 11 embedded figures, accepted after five rounds of hostile peer review).
+- **[MANUSCRIPT.md](MANUSCRIPT.md)** / **[MANUSCRIPT.docx](MANUSCRIPT.docx)** — the manuscript (v7; 8,955 words, 11 embedded figures).
 - **[SUPPLEMENT.md](SUPPLEMENT.md)** / **[SUPPLEMENT.docx](SUPPLEMENT.docx)** — extended methods: signed-Laplacian PSD proof, per-modality Σ specification, full substrate construction details, λ-sensitivity, 13 reproducibility-table pointers.
 - **[FIGURES.md](FIGURES.md)** / **[FIGURES.docx](FIGURES.docx)** — figure captions + per-figure reproducibility table.
 - **`figures/`** — 11 main figures (`figure1.png` … `figure11.png`).

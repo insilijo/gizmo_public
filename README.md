@@ -39,7 +39,7 @@ Future papers (Paper 2, 3, 4, 5; see below) will each get their own self-contain
 
 | Paper | Folder | Status | Topic |
 |---|---|---|---|
-| **Paper 1** | [`papers/paper1/`](papers/paper1/) | **v7, accepted** (5 review rounds) | Biochemistry substrate as a fixed coordinate system for per-patient multi-omic state; quantitative interpretability evaluation; substrate-anchored cross-disease activation vocabulary |
+| **Paper 1** | [`papers/paper1/`](papers/paper1/) | **v7, in preparation** | Biochemistry substrate as a fixed coordinate system for per-patient multi-omic state; quantitative interpretability evaluation; substrate-anchored cross-disease activation vocabulary |
 | Paper 2 | *future* | scoped | Lipid layer dual-architecture (flux + state sub-graphs, compositional Bayes for ionization bias, degree-weighted MAP) |
 | Paper 3 | *future* | scoped | Disease-informed topology rewiring (network deformation under disease state) |
 | Paper 4 | *future* | scoped | Mutation-conditional GoF edge injection (fix for the structural constraint in Paper 1 §4.6) |
@@ -107,4 +107,4 @@ Zenodo DOI: *TBD on acceptance.*
 
 If you use the substrate or code, please cite the relevant paper. For Paper 1:
 
-> Gardner JJ (2026). *GIZMO: a biochemistry substrate as a fixed coordinate system for per-patient multi-omic state, with a deposited reference library across 12 cohorts.* [submitted]; substrate v1.0 at https://doi.org/[Zenodo DOI TBD].
+> Gardner JJ (2026). *GIZMO: a biochemistry substrate as a fixed coordinate system for per-patient multi-omic state, with a deposited reference library across 12 cohorts.* Manuscript in preparation; substrate v1.0 at https://doi.org/[Zenodo DOI TBD].
